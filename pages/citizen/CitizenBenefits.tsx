@@ -300,7 +300,7 @@ export const CitizenBenefits: React.FC = () => {
               <div className="space-y-4">
                 <h4 className="text-[10px] font-normal text-slate-400 uppercase tracking-widest border-b border-slate-200 pb-2">Entitlements</h4>
                 <div className="space-y-3">
-                  {selectedDetail.details.inclusions.map((item, i) => (
+                  {selectedDetail.details.inclusions.map((item: string, i: number) => (
                     <div key={i} className="flex items-start gap-3 group">
                       <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 mt-0.5">
                         <Check size={12} className="text-emerald-600" strokeWidth={3} />
@@ -315,7 +315,7 @@ export const CitizenBenefits: React.FC = () => {
                 <div className="space-y-4">
                   <h4 className="text-[10px] font-normal text-slate-400 uppercase tracking-widest border-b border-slate-200 pb-2">📌 Requirements</h4>
                   <div className="space-y-3">
-                    {selectedDetail.details.qualifications.map((item, i) => (
+                    {selectedDetail.details.qualifications.map((item: string, i: number) => (
                       <div key={i} className="flex items-start gap-3">
                         <div className="w-5 h-5 rounded-full bg-blue-50 flex items-center justify-center shrink-0 mt-0.5">
                           <Info size={12} className="text-blue-500" strokeWidth={3} />

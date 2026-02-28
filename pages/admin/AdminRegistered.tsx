@@ -179,6 +179,7 @@ export const AdminRegistered: React.FC = () => {
     return {
       all: regs.length,
       pending: regs.filter(a => a.status === ApplicationStatus.PENDING).length,
+      clarification: regs.filter(a => a.status === ApplicationStatus.CLARIFICATION).length,
       approved: regs.filter(a => a.status === ApplicationStatus.APPROVED).length,
       rejected: regs.filter(a => a.status === ApplicationStatus.REJECTED).length,
     };
@@ -209,6 +210,26 @@ export const AdminRegistered: React.FC = () => {
         contact_number: app.formData?.contactNumber || ''
     });
     const [isSaving, setIsSaving] = useState(false);
+    const [isClarifying, setIsClarifying] = useState(false);
+
+    const verificationResults = useMemo(() => {
+        if (!app.formData) return null;
+        const record = registryRecords.find(r => 
+            r.firstName.toLowerCase() === app.formData?.firstName.toLowerCase() && 
+            r.lastName.toLowerCase() === app.formData?.lastName.toLowerCase()
+        );
+        
+        const birthYear = app.formData.birthDate ? new Date(app.formData.birthDate).getFullYear() : null;
+        const isBornBefore1962 = birthYear !== null && birthYear < 1962;
+        
+        return {
+            record,
+            isDeceased: record?.isDeceased,
+            isSenior: record?.isSenior,
+            isBornBefore1962,
+            isDuplicate: applications.some(a => a.id !== app.id && a.userName === app.userName && a.status === ApplicationStatus.APPROVED)
+        };
+    }, [app, registryRecords, applications]);
 
     const handleSaveEdit = async () => {
         setIsSaving(true);
@@ -272,6 +293,44 @@ export const AdminRegistered: React.FC = () => {
                     </div>
                   </div>
               )}
+
+              <div className="bg-white p-8 rounded-[2rem] border border-slate-200 shadow-sm space-y-6">
+                <h4 className="text-[10px] font-medium text-slate-400 uppercase tracking-[0.2em] border-b border-slate-50 pb-3 flex items-center gap-2">
+                    <ShieldCheck size={14} className="text-emerald-500" /> System Verification
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className={`p-4 rounded-2xl border ${verificationResults?.record ? 'bg-emerald-50 border-emerald-100' : 'bg-red-50 border-red-100'}`}>
+                        <p className="text-[9px] font-semibold uppercase tracking-widest mb-1">Registry Match</p>
+                        <p className={`text-sm font-bold ${verificationResults?.record ? 'text-emerald-700' : 'text-red-700'}`}>
+                            {verificationResults?.record ? `MATCH FOUND (${verificationResults.record.type})` : 'NO RECORD FOUND'}
+                        </p>
+                    </div>
+                    <div className={`p-4 rounded-2xl border ${verificationResults?.isDeceased ? 'bg-red-50 border-red-100' : 'bg-emerald-50 border-emerald-100'}`}>
+                        <p className="text-[9px] font-semibold uppercase tracking-widest mb-1">Deceased Status (LCR)</p>
+                        <p className={`text-sm font-bold ${verificationResults?.isDeceased ? 'text-red-700' : 'text-emerald-700'}`}>
+                            {verificationResults?.isDeceased ? 'DECEASED' : 'ACTIVE'}
+                        </p>
+                    </div>
+                    <div className={`p-4 rounded-2xl border ${verificationResults?.isSenior ? 'bg-amber-50 border-amber-100' : 'bg-emerald-50 border-emerald-100'}`}>
+                        <p className="text-[9px] font-semibold uppercase tracking-widest mb-1">Senior Status (OSCA)</p>
+                        <p className={`text-sm font-bold ${verificationResults?.isSenior ? 'text-amber-700' : 'text-emerald-700'}`}>
+                            {verificationResults?.isSenior ? 'SENIOR CITIZEN' : 'NON-SENIOR'}
+                        </p>
+                    </div>
+                    <div className={`p-4 rounded-2xl border ${verificationResults?.isBornBefore1962 ? 'bg-red-50 border-red-100' : 'bg-emerald-50 border-emerald-100'}`}>
+                        <p className="text-[9px] font-semibold uppercase tracking-widest mb-1">Eligibility Check</p>
+                        <p className={`text-sm font-bold ${verificationResults?.isBornBefore1962 ? 'text-red-700' : 'text-emerald-700'}`}>
+                            {verificationResults?.isBornBefore1962 ? 'INELIGIBLE (BORN < 1962)' : 'ELIGIBLE AGE'}
+                        </p>
+                    </div>
+                    <div className={`p-4 rounded-2xl border ${verificationResults?.isDuplicate ? 'bg-red-50 border-red-100' : 'bg-emerald-50 border-emerald-100'}`}>
+                        <p className="text-[9px] font-semibold uppercase tracking-widest mb-1">Duplication Check</p>
+                        <p className={`text-sm font-bold ${verificationResults?.isDuplicate ? 'text-red-700' : 'text-emerald-700'}`}>
+                            {verificationResults?.isDuplicate ? 'DUPLICATE FOUND' : 'UNIQUE RECORD'}
+                        </p>
+                    </div>
+                </div>
+              </div>
 
               <div className="bg-white p-8 rounded-[2rem] border border-slate-200 shadow-sm space-y-6">
                 <div className="flex justify-between items-center border-b border-slate-50 pb-3">
@@ -363,10 +422,42 @@ export const AdminRegistered: React.FC = () => {
            </div>
 
            <div className="p-8 bg-white border-t border-slate-100 flex justify-end gap-3 shrink-0">
-               {app.status === ApplicationStatus.PENDING ? (
+               {app.status === ApplicationStatus.PENDING || app.status === ApplicationStatus.CLARIFICATION ? (
                    <>
-                       <button onClick={() => setRejectingApp(app)} className="px-8 py-3 border-2 border-slate-200 text-slate-500 rounded-xl font-medium text-[10px] uppercase tracking-widest hover:bg-red-50 hover:text-red-600 transition-all">Reject Record</button>
-                       <button disabled={isEditMode || isSaving} onClick={() => setConfirmingApproveApp(app)} className="px-12 py-3 bg-emerald-600 text-white rounded-xl font-medium text-[10px] uppercase tracking-widest shadow-xl hover:bg-emerald-700 transition-all disabled:opacity-50">Approve & Register</button>
+                       {isClarifying ? (
+                           <div className="flex-1 flex gap-3 animate-fade-in">
+                               <input 
+                                   className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm outline-none focus:border-blue-500" 
+                                   placeholder="Enter clarification instructions..."
+                                   value={rejectionRemarks}
+                                   onChange={(e) => setRejectionRemarks(e.target.value)}
+                               />
+                               <button 
+                                   onClick={async () => {
+                                       await updateApplicationStatus(app.id, ApplicationStatus.CLARIFICATION, rejectionRemarks);
+                                       setIsClarifying(false);
+                                       setViewingApp(null);
+                                       setSuccessMessage("Clarification request sent to citizen.");
+                                   }}
+                                   className="px-6 py-2 bg-blue-600 text-white rounded-xl text-[10px] font-bold uppercase tracking-widest"
+                               >
+                                   Send
+                               </button>
+                               <button onClick={() => setIsClarifying(false)} className="px-4 py-2 text-slate-400 text-[10px] font-bold uppercase">Cancel</button>
+                           </div>
+                       ) : (
+                           <>
+                               <button onClick={() => setIsClarifying(true)} className="px-8 py-3 border-2 border-blue-200 text-blue-600 rounded-xl font-medium text-[10px] uppercase tracking-widest hover:bg-blue-50 transition-all">For Clarification</button>
+                               <button onClick={() => setRejectingApp(app)} className="px-8 py-3 border-2 border-slate-200 text-slate-500 rounded-xl font-medium text-[10px] uppercase tracking-widest hover:bg-red-50 hover:text-red-600 transition-all">Reject Record</button>
+                               <button 
+                                   disabled={isEditMode || isSaving || verificationResults?.isDeceased || verificationResults?.isBornBefore1962 || verificationResults?.isDuplicate} 
+                                   onClick={() => setConfirmingApproveApp(app)} 
+                                   className="px-12 py-3 bg-emerald-600 text-white rounded-xl font-medium text-[10px] uppercase tracking-widest shadow-xl hover:bg-emerald-700 transition-all disabled:opacity-50"
+                               >
+                                   Approve & Register
+                               </button>
+                           </>
+                       )}
                    </>
                ) : (
                    <button onClick={onClose} className="px-12 py-3 bg-[#1e419c] text-white rounded-xl font-medium uppercase tracking-widest">Close Record</button>
@@ -499,6 +590,7 @@ export const AdminRegistered: React.FC = () => {
                     {[
                         { id: 'all', label: 'All Records', icon: Layers, count: counts.all },
                         { id: ApplicationStatus.PENDING, label: 'For Approval', icon: Clock, count: counts.pending },
+                        { id: ApplicationStatus.CLARIFICATION, label: 'Clarification', icon: QuestionMark, count: counts.clarification },
                         { id: ApplicationStatus.APPROVED, label: 'Approved', icon: CheckCircle, count: counts.approved },
                         { id: ApplicationStatus.REJECTED, label: 'Rejected', icon: XCircle, count: counts.rejected }
                     ].map(tabOpt => (
@@ -520,7 +612,12 @@ export const AdminRegistered: React.FC = () => {
                             {filteredApps.map(app => (
                                 <tr key={app.id} className="hover:bg-slate-50/80 transition-colors group">
                                     <td className="p-8"><div className="flex flex-col"><span className="font-medium text-slate-900 uppercase tracking-tight text-sm leading-tight">{app.userName}</span><span className="text-[10px] font-mono text-slate-400 mt-1 uppercase tracking-widest">Entry ID #{app.id}</span></div></td>
-                                    <td className="p-8"><span className={`px-2.5 py-1 rounded-full text-[9px] font-medium uppercase tracking-widest border ${app.status === ApplicationStatus.PENDING ? 'bg-amber-50 text-amber-600 border-amber-100' : app.status === ApplicationStatus.APPROVED ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-red-50 text-red-600 border-red-100'}`}>{app.status}</span></td>
+                                    <td className="p-8"><span className={`px-2.5 py-1 rounded-full text-[9px] font-medium uppercase tracking-widest border ${
+                                        app.status === ApplicationStatus.PENDING ? 'bg-amber-50 text-amber-600 border-amber-100' : 
+                                        app.status === ApplicationStatus.APPROVED ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 
+                                        app.status === ApplicationStatus.CLARIFICATION ? 'bg-blue-50 text-blue-600 border-blue-100' :
+                                        'bg-red-50 text-red-600 border-red-100'
+                                    }`}>{app.status}</span></td>
                                     <td className="p-8"><span className="text-xs font-medium text-slate-600 flex items-center gap-2"><Calendar size={14} className="text-slate-300" /> {app.date}</span></td>
                                     <td className="p-8 text-right">
                                         <div className="flex justify-end gap-3">

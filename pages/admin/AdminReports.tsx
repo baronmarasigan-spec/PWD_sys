@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { ApplicationType } from '../../types';
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, 
   PieChart, Pie, Cell 
@@ -30,10 +31,9 @@ export const AdminReports: React.FC = () => {
   ];
 
   const appTypeData = [
-    { name: 'Registration', count: applications.filter(a => a.type === 'Registration').length },
-    { name: 'ID Renewal', count: applications.filter(a => a.type === 'ID Renewal').length },
+    { name: 'Registration', count: applications.filter(a => a.type === ApplicationType.REGISTRATION).length },
+    { name: 'ID Renewal', count: applications.filter(a => a.type === ApplicationType.ID_RENEWAL).length },
     { name: 'Benefits', count: applications.filter(a => a.type.includes('Benefit')).length },
-    { name: 'PhilHealth', count: applications.filter(a => a.type === 'PhilHealth').length },
   ];
 
   const handleGenerateInsight = async () => {

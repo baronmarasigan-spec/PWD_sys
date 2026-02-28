@@ -298,7 +298,6 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
           else if (rawType.includes('replacement')) normalizedType = ApplicationType.ID_REPLACEMENT;
           else if (rawType.includes('new id')) normalizedType = ApplicationType.ID_NEW;
           else if (rawType.includes('cash')) normalizedType = ApplicationType.BENEFIT_CASH;
-          else if (rawType.includes('philhealth')) normalizedType = ApplicationType.PHILHEALTH;
 
           return {
             id: recordId,
@@ -325,7 +324,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     }
   }, [getAuthHeaders]);
 
-  const login = async (username, password): Promise<User | null> => {
+  const login = async (username: string, password: string): Promise<User | null> => {
     try {
       const response = await fetch(AUTH_URL, {
         method: 'POST',

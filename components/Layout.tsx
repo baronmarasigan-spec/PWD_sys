@@ -11,7 +11,6 @@ import {
   UserCheck, 
   CreditCard, 
   HeartHandshake, 
-  Stethoscope, 
   LayoutDashboard, 
   Circle, 
   Users, 
@@ -108,7 +107,6 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     registration: currentPath.includes('/admin/registered/'),
     id: currentPath.includes('/admin/id/'),
     benefits: currentPath.includes('/admin/benefits/'),
-    philhealth: currentPath.includes('/admin/philhealth/'),
   });
 
   const toggleGroup = (group: string) => {
@@ -178,11 +176,6 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <SubMenuItem label="Pending Claims" active={currentPath === '/admin/benefits/approval'} onClick={() => handleNavigate('/admin/benefits/approval')} />
                 <SubMenuItem label="Granted Benefits" active={currentPath === '/admin/benefits/approved'} onClick={() => handleNavigate('/admin/benefits/approved')} />
                 <SubMenuItem label="Disapproved" active={currentPath === '/admin/benefits/disapproved'} onClick={() => handleNavigate('/admin/benefits/disapproved')} />
-            </MenuGroup>
-            <MenuGroup icon={Stethoscope} label="Medical Coordination" isOpen={expandedGroups.philhealth} onClick={() => toggleGroup('philhealth')}>
-                <SubMenuItem label="PhilHealth Walk-in" active={currentPath === '/admin/philhealth/walk-in'} onClick={() => handleNavigate('/admin/philhealth/walk-in')} />
-                <SubMenuItem label="Health For Approval" active={currentPath === '/admin/philhealth/approval'} onClick={() => handleNavigate('/admin/philhealth/approval')} />
-                <SubMenuItem label="Approved Records" active={currentPath === '/admin/philhealth/approved'} onClick={() => handleNavigate('/admin/philhealth/approved')} />
             </MenuGroup>
             <div className="pt-8 pb-2">
                 <div className="h-px bg-slate-100 w-full mb-4"></div>

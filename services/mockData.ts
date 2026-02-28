@@ -79,6 +79,34 @@ export const INITIAL_USERS: User[] = [
     disabilityType: 'Hearing Impairment'
   },
   {
+    id: 'u_clarissa',
+    name: 'Clarissa Magsalin',
+    firstName: 'Clarissa',
+    lastName: 'Magsalin',
+    role: Role.CITIZEN,
+    email: 'clarissa@email.com',
+    birthDate: '1998-01-01',
+    sex: 'Female',
+    address: '123 Batis St, San Juan',
+    username: 'clarissa',
+    password: 'asd',
+    disabilityType: 'Visual Impairment'
+  },
+  {
+    id: 'u_ricardo',
+    name: 'Ricardo Dalisay',
+    firstName: 'Ricardo',
+    lastName: 'Dalisay',
+    role: Role.CITIZEN,
+    email: 'carding@email.com',
+    birthDate: '1985-03-15',
+    sex: 'Male',
+    address: '155 F. Blumentritt, San Juan',
+    username: 'carding',
+    password: 'asd',
+    disabilityType: 'Physical Disability'
+  },
+  {
     id: 'a1',
     name: 'PWD Admin Officer',
     role: Role.ADMIN,
@@ -135,15 +163,6 @@ export const INITIAL_APPLICATIONS: Application[] = [
     description: 'PWD ID Card Renewal'
   },
   {
-    id: 'app_4',
-    userId: 'u_pedro',
-    userName: 'Pedro Penduko',
-    type: ApplicationType.PHILHEALTH,
-    date: getRelativeDate(-1),
-    status: ApplicationStatus.PENDING,
-    description: 'PhilHealth Registration for PWD'
-  },
-  {
     id: 'app_5',
     userId: 'u_maria',
     userName: 'Maria Clara De Los Santos',
@@ -170,6 +189,58 @@ export const INITIAL_APPLICATIONS: Application[] = [
     date: getRelativeDate(-12),
     status: ApplicationStatus.PENDING,
     description: 'Lost ID Replacement'
+  },
+  {
+    id: 'app_8',
+    userId: 'u_clarissa',
+    userName: 'Clarissa Magsalin',
+    type: ApplicationType.REGISTRATION,
+    date: getRelativeDate(-2),
+    status: ApplicationStatus.CLARIFICATION,
+    description: 'Registration for Clarification',
+    formData: {
+      firstName: 'Clarissa',
+      middleName: '',
+      lastName: 'Magsalin',
+      suffix: '',
+      birthDate: '1998-01-01',
+      birthPlace: 'Manila',
+      sex: 'Female',
+      citizenship: 'Filipino',
+      civilStatus: 'Single',
+      address: '123 Batis St, San Juan',
+      contactNumber: '09123456789',
+      emergencyContactPerson: 'Maria Clara',
+      emergencyContactNumber: '09177778888',
+      joinFederation: false,
+      disabilityType: 'Visual Impairment'
+    }
+  },
+  {
+    id: 'app_9',
+    userId: 'u_ricardo',
+    userName: 'Ricardo Dalisay',
+    type: ApplicationType.REGISTRATION,
+    date: getRelativeDate(-1),
+    status: ApplicationStatus.PENDING,
+    description: 'New PWD Registration',
+    formData: {
+      firstName: 'Ricardo',
+      middleName: '',
+      lastName: 'Dalisay',
+      suffix: '',
+      birthDate: '1985-03-15',
+      birthPlace: 'Manila',
+      sex: 'Male',
+      citizenship: 'Filipino',
+      civilStatus: 'Married',
+      address: '155 F. Blumentritt, San Juan',
+      contactNumber: '09177779999',
+      emergencyContactPerson: 'Cardo Dalisay',
+      emergencyContactNumber: '09170000000',
+      joinFederation: true,
+      disabilityType: 'Physical Disability'
+    }
   }
 ];
 
@@ -270,5 +341,63 @@ export const INITIAL_REGISTRY_RECORDS: RegistryRecord[] = [
     district: 'District 1',
     barangay: 'Onse',
     isRegistered: true 
+  },
+  { 
+    id: 'LCR-2024-003', 
+    type: 'LCR', 
+    firstName: 'Melchora', 
+    middleName: 'A.',
+    lastName: 'Aquino', 
+    suffix: '',
+    citizenship: 'Filipino',
+    birthDate: '1812-01-06', 
+    birthPlace: 'Balintawak',
+    sex: 'Female',
+    civilStatus: 'Widow',
+    city: 'San Juan City',
+    province: 'Metro Manila',
+    district: 'District 1',
+    barangay: 'Salapan',
+    isRegistered: false,
+    isDeceased: true
+  },
+  { 
+    id: 'LCR-2024-004', 
+    type: 'LCR', 
+    firstName: 'Emilio', 
+    middleName: 'F.',
+    lastName: 'Aguinaldo', 
+    suffix: '',
+    citizenship: 'Filipino',
+    birthDate: '1869-03-22', 
+    birthPlace: 'Kawit, Cavite',
+    sex: 'Male',
+    civilStatus: 'Married',
+    city: 'San Juan City',
+    province: 'Metro Manila',
+    district: 'District 2',
+    barangay: 'Greenhills',
+    isRegistered: false,
+    isSenior: true
+  },
+  { 
+    id: 'LCR-2024-005', 
+    type: 'LCR', 
+    firstName: 'Apolinario', 
+    middleName: 'M.',
+    lastName: 'Mabini', 
+    suffix: '',
+    citizenship: 'Filipino',
+    birthDate: '1960-07-23', 
+    birthPlace: 'Tanauan, Batangas',
+    sex: 'Male',
+    civilStatus: 'Single',
+    city: 'San Juan City',
+    province: 'Metro Manila',
+    district: 'District 1',
+    barangay: 'Kabayanan',
+    isRegistered: false
   }
 ];
+
+

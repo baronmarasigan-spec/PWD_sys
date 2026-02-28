@@ -29,7 +29,6 @@ export const AdminDashboard: React.FC = () => {
     { name: 'Enrollment', count: applications.filter(a => a.type === 'Registration').length },
     { name: 'ID Lifecycle', count: applications.filter(a => a.type.includes('ID')).length },
     { name: 'Welfare', count: applications.filter(a => a.type.includes('Benefit')).length },
-    { name: 'Health', count: applications.filter(a => a.type === 'PhilHealth').length },
   ];
 
   const handleManualSync = async () => {

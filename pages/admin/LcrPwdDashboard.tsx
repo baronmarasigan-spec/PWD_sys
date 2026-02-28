@@ -45,7 +45,7 @@ export const LcrPwdDashboard: React.FC = () => {
                              <p className="text-slate-400 text-sm mt-1 font-mono font-medium">Remote ID: {record.id}</p>
                          </div>
                      </div>
-                     <button onClose={onClose} className="p-2 bg-white/10 text-white hover:bg-white/20 rounded-full transition-colors">
+                     <button onClick={onClose} className="p-2 bg-white/10 text-white hover:bg-white/20 rounded-full transition-colors">
                          <X size={20} />
                      </button>
                  </div>

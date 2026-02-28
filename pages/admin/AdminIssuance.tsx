@@ -191,6 +191,7 @@ export const AdminIssuance: React.FC = () => {
     return {
       all: ids.length,
       pending: ids.filter(a => a.status === ApplicationStatus.PENDING).length,
+      clarification: ids.filter(a => a.status === ApplicationStatus.CLARIFICATION).length,
       approved: ids.filter(a => a.status === ApplicationStatus.APPROVED).length,
       rejected: ids.filter(a => a.status === ApplicationStatus.REJECTED).length,
     };
@@ -441,6 +442,7 @@ export const AdminIssuance: React.FC = () => {
                     {[
                         { id: 'all', label: 'All ID Records', icon: Layers, count: counts.all },
                         { id: ApplicationStatus.PENDING, label: 'For Approval', icon: Clock, count: counts.pending },
+                        { id: ApplicationStatus.CLARIFICATION, label: 'Clarification', icon: HelpCircle, count: counts.clarification },
                         { id: ApplicationStatus.APPROVED, label: 'For Issuance', icon: CheckCircle, count: counts.approved },
                         { id: ApplicationStatus.REJECTED, label: 'Rejected', icon: XCircle, count: counts.rejected }
                     ].map(tabOpt => (
@@ -459,7 +461,13 @@ export const AdminIssuance: React.FC = () => {
                             {filteredApps.map(app => (
                                 <tr key={app.id} className="hover:bg-slate-50/80 transition-colors group">
                                     <td className="p-8"><div className="flex flex-col"><span className="font-medium text-slate-900 uppercase tracking-tight text-sm leading-tight">{app.userName}</span><span className="text-[10px] font-mono text-slate-400 mt-1 uppercase tracking-widest">{app.type} Entry #{app.id}</span></div></td>
-                                    <td className="p-8"><span className={`px-2.5 py-1 rounded-full text-[9px] font-medium uppercase tracking-widest border ${app.status === ApplicationStatus.PENDING ? 'bg-amber-50 text-amber-600 border-amber-100' : app.status === ApplicationStatus.APPROVED ? 'bg-blue-50 text-blue-600 border-blue-100' : app.status === ApplicationStatus.ISSUED ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-red-50 text-red-600 border-red-100'}`}>{app.status}</span></td>
+                                    <td className="p-8"><span className={`px-2.5 py-1 rounded-full text-[9px] font-medium uppercase tracking-widest border ${
+                                        app.status === ApplicationStatus.PENDING ? 'bg-amber-50 text-amber-600 border-amber-100' : 
+                                        app.status === ApplicationStatus.APPROVED ? 'bg-blue-50 text-blue-600 border-blue-100' : 
+                                        app.status === ApplicationStatus.ISSUED ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 
+                                        app.status === ApplicationStatus.CLARIFICATION ? 'bg-blue-50 text-blue-600 border-blue-100' :
+                                        'bg-red-50 text-red-600 border-red-100'
+                                    }`}>{app.status}</span></td>
                                     <td className="p-8"><span className="text-xs font-medium text-slate-600 flex items-center gap-2"><Calendar size={14} className="text-slate-300" /> {app.date}</span></td>
                                     <td className="p-8 text-right">
                                         <div className="flex justify-end gap-3">

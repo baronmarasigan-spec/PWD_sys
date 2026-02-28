@@ -11,6 +11,7 @@ export enum ApplicationStatus {
   APPROVED = 'Approved',
   REJECTED = 'Rejected',
   ISSUED = 'Issued',
+  CLARIFICATION = 'For Clarification',
 }
 
 export enum ApplicationType {
@@ -19,7 +20,6 @@ export enum ApplicationType {
   ID_RENEWAL = 'PWD ID Renewal',
   ID_REPLACEMENT = 'PWD ID Replacement',
   BENEFIT_CASH = 'Cash Grant',
-  PHILHEALTH = 'PhilHealth',
 }
 
 export interface User {
@@ -136,4 +136,6 @@ export interface RegistryRecord {
   houseNo?: string;
   address?: string; 
   isRegistered: boolean; 
+  isDeceased?: boolean;
+  isSenior?: boolean;
 }

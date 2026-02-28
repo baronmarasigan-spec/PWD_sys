@@ -14,7 +14,6 @@ import { AdminDashboard } from './pages/admin/AdminDashboard';
 import { AdminRegistered } from './pages/admin/AdminRegistered';
 import { AdminIssuance } from './pages/admin/AdminIssuance';
 import { AdminBenefits } from './pages/admin/AdminBenefits';
-import { AdminPhilHealth } from './pages/admin/AdminPhilHealth';
 import { Masterlist } from './pages/admin/Masterlist';
 import { LcrPwdDashboard } from './pages/admin/LcrPwdDashboard';
 
@@ -84,11 +83,7 @@ const AppContent: React.FC = () => {
       {/* Benefits Menu Routes */}
       <Route path="/admin/benefits/:tab" element={<ProtectedRoute allowedRole={Role.ADMIN}><AdminBenefits /></ProtectedRoute>} />
       
-      {/* PhilHealth Menu Routes */}
-      <Route path="/admin/philhealth/:tab" element={<ProtectedRoute allowedRole={Role.ADMIN}><AdminPhilHealth /></ProtectedRoute>} />
-      
       {/* Redirect old routes for safety */}
-      <Route path="/admin/philhealth" element={<Navigate to="/admin/philhealth/walk-in" replace />} />
       <Route path="/admin/reports" element={<Navigate to="/admin/dashboard" replace />} />
       
       {/* Citizen Routes - Accessible by role 5 */}
